@@ -458,5 +458,5 @@ Redline of 2026-06-17 applied; this remains **DRAFT / NOT YET VERIFIED** pending
 4. **Springing warning (Article II).** Confirm the § 109(c) plain-language warning is the right strength.
 5. **§ 107 governing law = the principal's residence, always** (no forum-shopping); portability rides on the Article X reliance terms. Confirmed 2026-06-17; recorded for the file.
 6. ES drafted 2026-12-28 for your review and a fluent reader's.
-7. **Controlling language.** Answered 2026-12-28: the English controls (Article I). The Mississippi and Tennessee forms still don't say.
+7. **Controlling language.** Answered 2026-12-28: the English controls (Article I). The Mississippi and Tennessee forms say so too (Article IX).
 8. **Louisiana and Michigan.** Held 2026-12-28 until their rules are read (`POA_HELD`).

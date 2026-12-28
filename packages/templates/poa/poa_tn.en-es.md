@@ -334,6 +334,9 @@ This Power of Attorney does **NOT** terminate upon my incapacity, detention, or 
 This document is governed by the laws of the State of Tennessee.
 *Este documento se rige por las leyes del Estado de Tennessee.*
 
+This Power of Attorney is written in English and Spanish. If the two differ, the English controls.
+*Este Poder está escrito en inglés y en español. Si hay diferencias entre los dos, prevalece el inglés.*
+
 <!-- pagebreak -->
 
 ---
