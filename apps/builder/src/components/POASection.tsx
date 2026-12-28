@@ -1,3 +1,4 @@
+import { getJurisdiction } from '@red-binder/poa-data';
 import { useState } from 'react';
 import { POA_STRINGS, type Locale } from '../i18n/strings';
 import { cn } from '../lib/utils';
@@ -27,6 +28,9 @@ export function POASection({
     initial?.effectiveness ?? 'immediately',
   );
   const [giftPower, setGiftPower] = useState(initial?.giftPower ?? false);
+
+  // The map says a pending state's document isn't ready, so don't make one.
+  const pending = jurisdiction !== null && getJurisdiction(jurisdiction)?.verify === true;
 
   return (
     <div className="space-y-6">
@@ -91,7 +95,7 @@ export function POASection({
         </button>
         <button
           type="button"
-          disabled={!jurisdiction}
+          disabled={!jurisdiction || pending}
           onClick={() => jurisdiction && onContinue({ jurisdiction, effectiveness, giftPower })}
           className={cn(
             'inline-flex h-11 items-center justify-center rounded-md px-6 font-bold',
@@ -104,6 +108,7 @@ export function POASection({
         </button>
         {!jurisdiction && <p className="text-sm text-muted-foreground">{t.needState}</p>}
       </div>
+      {pending && <p className="text-sm text-muted-foreground">{t.pendingState}</p>}
     </div>
   );
 }

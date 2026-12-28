@@ -1,7 +1,7 @@
 // Bilingual microcopy. EN is verbatim from BRANDING — Build Handoff §2 where given, else authored
 // in the handoff voice. ES is DRAFT and flagged for the phase-8 native bilingual review (neutral
 // LatAm, ~8th grade) — do not treat ES as final. Voice: plain words, calm, dignity not fear.
-import type { DocKind } from '@red-binder/schema';
+import type { CoreErrorKey, DocKind } from '@red-binder/schema';
 
 export type Locale = 'en' | 'es';
 
@@ -29,6 +29,7 @@ export interface IntakeStrings {
   back: string;
   continueCta: string;
   reviewStub: string;
+  errors: Record<CoreErrorKey, string>;
   labels: {
     given_names: string;
     apellido_paterno: string;
@@ -59,6 +60,10 @@ export interface Strings {
   privacyShort: string;
   privacyWarm: string;
   langToggle: string;
+  howItWorks: string;
+  home: string;
+  builtLine: string;
+  builtLink: string;
   tcb: string;
   notLegalAdvice: string;
   stateOfLaw: StateOfLawStrings;
@@ -106,6 +111,10 @@ export const STRINGS: Record<Locale, Strings> = {
     privacyShort: 'Made on your device. We keep nothing.',
     privacyWarm: 'Your information never leaves your phone.',
     langToggle: 'Español',
+    howItWorks: 'How it works',
+    home: 'home',
+    builtLine: 'Built client-side. We store nothing. Open source.',
+    builtLink: "→ Privacy & how it's built",
     tcb: 'A TCB Law initiative. Built by Taylor C. Berger, attorney (MS/TN).',
     notLegalAdvice:
       'This is a free tool, not legal advice, and using it does not make us your lawyers.',
@@ -183,6 +192,21 @@ export const STRINGS: Record<Locale, Strings> = {
       continueCta: 'Continue',
       reviewStub:
         'Next: your document details, then a review before anything is made. (Coming in the next phases.)',
+      errors: {
+        given_names: 'Enter your first name.',
+        apellido_paterno: 'Enter your first surname (apellido paterno).',
+        dob: 'Enter your date of birth.',
+        address: 'Enter your address.',
+        county: 'Enter your county.',
+        phone: 'Enter a phone number.',
+        email: 'Enter a valid email, or leave it blank.',
+        agent_first: 'Enter their first name.',
+        agent_last: 'Enter their last name.',
+        agent_relationship: 'How are they related to you?',
+        contact_name: 'Enter their name.',
+        contact_relationship: 'How are they related to you?',
+        contact_phone: 'Enter their phone number.',
+      },
       labels: {
         given_names: 'First (and middle) name',
         apellido_paterno: 'First surname (apellido paterno)',
@@ -214,6 +238,10 @@ export const STRINGS: Record<Locale, Strings> = {
     privacyShort: 'Se crea en tu teléfono. No guardamos nada.',
     privacyWarm: 'Tu información nunca sale de tu teléfono.',
     langToggle: 'English',
+    howItWorks: 'Cómo funciona',
+    home: 'inicio',
+    builtLine: 'Funciona en tu propio dispositivo. No guardamos nada. Código abierto.',
+    builtLink: '→ Privacidad y cómo está hecho',
     tcb: 'Una iniciativa de TCB Law. Creado por Taylor C. Berger, abogado (MS/TN).',
     notLegalAdvice:
       'Esta es una herramienta gratuita, no es asesoría legal, y usarla no nos convierte en tus abogados.',
@@ -291,6 +319,21 @@ export const STRINGS: Record<Locale, Strings> = {
       continueCta: 'Continuar',
       reviewStub:
         'Sigue: los detalles de tus documentos y una revisión antes de crear algo. (Próximamente.)',
+      errors: {
+        given_names: 'Escribe tu nombre.',
+        apellido_paterno: 'Escribe tu apellido paterno.',
+        dob: 'Escribe tu fecha de nacimiento.',
+        address: 'Escribe tu dirección.',
+        county: 'Escribe tu condado.',
+        phone: 'Escribe un número de teléfono.',
+        email: 'Escribe un correo válido o déjalo en blanco.',
+        agent_first: 'Escribe su nombre.',
+        agent_last: 'Escribe su apellido.',
+        agent_relationship: '¿Qué relación tiene contigo?',
+        contact_name: 'Escribe su nombre.',
+        contact_relationship: '¿Qué relación tiene contigo?',
+        contact_phone: 'Escribe su número de teléfono.',
+      },
       labels: {
         given_names: 'Nombre (y segundo nombre)',
         apellido_paterno: 'Apellido paterno',
@@ -329,6 +372,7 @@ export interface PoaStrings {
   back: string;
   continueCta: string;
   needState: string;
+  pendingState: string;
 }
 
 export const POA_STRINGS: Record<Locale, PoaStrings> = {
@@ -345,6 +389,8 @@ export const POA_STRINGS: Record<Locale, PoaStrings> = {
     back: 'Back',
     continueCta: 'Continue',
     needState: 'Choose your state to continue.',
+    pendingState:
+      "We can't make a power of attorney for this state yet. Go back to the start and uncheck it to make your other documents.",
   },
   es: {
     title: 'Tu poder legal',
@@ -360,5 +406,7 @@ export const POA_STRINGS: Record<Locale, PoaStrings> = {
     back: 'Atrás',
     continueCta: 'Continuar',
     needState: 'Elige tu estado para continuar.',
+    pendingState:
+      'Todavía no podemos crear un poder legal para este estado. Vuelve al inicio y desmárcalo para crear tus otros documentos.',
   },
 };

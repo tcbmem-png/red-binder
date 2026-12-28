@@ -1,7 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo, useState } from 'react';
 import { type FieldValues, useFieldArray, useForm } from 'react-hook-form';
-import { composeCoreSchema, coreFieldGroupsFor, type DocKind } from '@red-binder/schema';
+import {
+  type CoreErrorKey,
+  composeCoreSchema,
+  coreFieldGroupsFor,
+  type DocKind,
+} from '@red-binder/schema';
 import { STRINGS, type Locale } from '../i18n/strings';
 import { cn } from '../lib/utils';
 import { Field, Section, TextInput } from './ui/form';
@@ -17,15 +22,6 @@ function buildDefaults(groups: string[]): FieldValues {
   if (groups.includes('emergencyContacts'))
     d.emergency_contacts = [{ name: '', relationship: '', phone: '' }];
   return d;
-}
-
-/** Safely pull a string error message out of react-hook-form's (dynamic) error shape. */
-function msg(error: unknown): string | undefined {
-  if (error && typeof error === 'object' && 'message' in error) {
-    const m = (error as { message?: unknown }).message;
-    if (typeof m === 'string') return m;
-  }
-  return undefined;
 }
 
 type ErrMap = Record<string, { message?: string } | undefined>;
@@ -65,20 +61,26 @@ export function CoreIntake({
   const [showSuccessor, setShowSuccessor] = useState(false);
   const [showSecond, setShowSecond] = useState(false);
 
+  /** A react-hook-form error (its message is a CoreErrorKey) → the sentence in this language. */
+  const msg = (error: unknown): string | undefined => {
+    const key = (error as { message?: unknown } | undefined)?.message;
+    return typeof key === 'string' ? t.intake.errors[key as CoreErrorKey] : undefined;
+  };
+
   const agentFields = (prefix: 'primary_agent' | 'successor_agent' | 'second_successor') => {
     const e = (errors[prefix] ?? {}) as ErrMap;
     return (
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={L.agentFirst} htmlFor={`${prefix}.first_name`} error={e.first_name?.message}>
+        <Field label={L.agentFirst} htmlFor={`${prefix}.first_name`} error={msg(e.first_name)}>
           <TextInput id={`${prefix}.first_name`} {...register(`${prefix}.first_name`)} />
         </Field>
-        <Field label={L.agentLast} htmlFor={`${prefix}.last_name`} error={e.last_name?.message}>
+        <Field label={L.agentLast} htmlFor={`${prefix}.last_name`} error={msg(e.last_name)}>
           <TextInput id={`${prefix}.last_name`} {...register(`${prefix}.last_name`)} />
         </Field>
         <Field
           label={L.agentRelationship}
           htmlFor={`${prefix}.relationship`}
-          error={e.relationship?.message}
+          error={msg(e.relationship)}
         >
           <TextInput id={`${prefix}.relationship`} {...register(`${prefix}.relationship`)} />
         </Field>
@@ -215,20 +217,20 @@ export function CoreIntake({
                 className="space-y-3 border-border [&:not(:first-child)]:border-t [&:not(:first-child)]:pt-4"
               >
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <Field label={L.ecName} htmlFor={`ec.${i}.name`} error={e.name?.message}>
+                  <Field label={L.ecName} htmlFor={`ec.${i}.name`} error={msg(e.name)}>
                     <TextInput id={`ec.${i}.name`} {...register(`emergency_contacts.${i}.name`)} />
                   </Field>
                   <Field
                     label={L.ecRelationship}
                     htmlFor={`ec.${i}.relationship`}
-                    error={e.relationship?.message}
+                    error={msg(e.relationship)}
                   >
                     <TextInput
                       id={`ec.${i}.relationship`}
                       {...register(`emergency_contacts.${i}.relationship`)}
                     />
                   </Field>
-                  <Field label={L.ecPhone} htmlFor={`ec.${i}.phone`} error={e.phone?.message}>
+                  <Field label={L.ecPhone} htmlFor={`ec.${i}.phone`} error={msg(e.phone)}>
                     <TextInput
                       id={`ec.${i}.phone`}
                       {...register(`emergency_contacts.${i}.phone`)}

@@ -92,7 +92,8 @@ export function renderDocuments(inputs: RenderInput[]): Promise<RenderResult[]>;
 
 ```ts
 // packages/engine/src/browser.ts  — the ONLY browser-coupled export, in its own entry so the core stays pure
-export function downloadResults(results: RenderResult[], opts?: { zipName?: string }): void;
+export function toSavedFiles(results: RenderResult[]): SavedFile[];
+export async function downloadFiles(files: SavedFile[]): Promise<void>;
 ```
 
 The conceptual contract is still `(payload, template) → PDF bytes`. Templates are passed in as raw strings — the engine never reads the filesystem, which keeps it browser-safe. `packages/templates` exports those strings (Vite `?raw` or a generated typed index).

@@ -8,7 +8,7 @@ generated_date: {{generated_date}}
 
 <!-- DRAFT. Informational cover page for UNIVERSAL_PLUS_ADDENDUM (own-statute) states. Makes NO
 new operative legal assertions — it explains and points to the instrument and the execution sheet.
-EN only; ES in build phase 8. Tokens: {{governing_law_state}}, {{state_quirk_note}}, {{generated_date}}. -->
+EN only; ES in build phase 8. Tokens: {{governing_law_state}}, {{generated_date}}. -->
 
 This short notice goes with your Durable Financial Power of Attorney. **It is informational. It grants nothing and changes nothing in your Power of Attorney.**
 
@@ -24,10 +24,6 @@ Two things help it travel:
 - **It is signed to the strongest standard** — a notary and two adult witnesses. See the execution-instructions sheet.
 
 ---
-
-## **For your state**
-
-{{state_quirk_note}}
 
 If an institution hesitates: present the Power of Attorney early, ask them to read the reliance language inside it, and — if needed — ask their legal department to review it, rather than accepting a refusal at the counter.
 

@@ -108,7 +108,9 @@ export function detentionTokens(data: Record<string, unknown>): Record<string, s
     typeof tp.relationship === 'string' ? tp.relationship.trim() : undefined,
   );
   put('trusted_person_phone', typeof tp.phone === 'string' ? tp.phone.trim() : undefined);
-  out.has_authorization = tpName !== ''; // the card's "I have a signed authorization" checkbox
+  // Always printed empty. Nothing is signed when the card is made, so the person ticks the card's
+  // "I have a signed authorization" box by hand after signing the binder page.
+  out.has_authorization = false;
 
   return out;
 }
