@@ -21,7 +21,6 @@ export interface DetentionSelections {
 const COPY = {
   en: {
     title: 'Your Pocket Plan',
-    draft: 'Draft for attorney review — the wording on the card and binder page is not final.',
     findTitle: 'So a lawyer can find you',
     findHelp:
       'Immigration databases only match the exact name an officer typed. List every spelling.',
@@ -35,8 +34,8 @@ const COPY = {
     photo: 'Photo (PNG or JPEG)',
     photoAttached: '✓ Photo attached.',
     decisionTitle: 'Your decision — made calmly, with a lawyer',
-    fight: 'I want to FIGHT my case. Ask the judge for a bond hearing. Sign nothing.',
-    depart: 'I want to LEAVE, but protect my future. Ask the judge for voluntary departure.',
+    fight: 'I want to FIGHT my case. Ask a lawyer about bond right away. Sign nothing.',
+    depart: 'I want to LEAVE, but protect my future. Ask for voluntary departure with a lawyer.',
     undecided: "I haven't decided yet.",
     decisionNote:
       'Voluntary departure leaves without a removal order, but it does not erase the 3- and 10-year bars, and missing the date turns it into a removal order. Decide this with a lawyer.',
@@ -61,7 +60,6 @@ const COPY = {
   },
   es: {
     title: 'Tu Plan de Bolsillo',
-    draft: 'Borrador para revisión de un abogado — el texto de la tarjeta y la página no es final.',
     findTitle: 'Para que un abogado pueda encontrarte',
     findHelp:
       'Las bases de datos de inmigración solo coinciden con el nombre exacto que escribió un oficial. Anota cada forma de escribirlo.',
@@ -75,11 +73,12 @@ const COPY = {
     photo: 'Foto (PNG o JPEG)',
     photoAttached: '✓ Foto adjuntada.',
     decisionTitle: 'Tu decisión — con calma, con un abogado',
-    fight: 'Quiero PELEAR mi caso. Pide al juez una audiencia de fianza. No firmes nada.',
-    depart: 'Quiero IRME, pero proteger mi futuro. Pide al juez la salida voluntaria.',
+    fight:
+      'Quiero PELEAR mi caso. Pregunten a un abogado sobre la fianza de inmediato. No firmar nada.',
+    depart: 'Quiero IRME, pero proteger mi futuro. Pedir la salida voluntaria con un abogado.',
     undecided: 'Todavía no he decidido.',
     decisionNote:
-      'La salida voluntaria te deja salir sin una orden de expulsión, pero no borra las barras de 3 y 10 años, y si no sales a tiempo se convierte en una orden de expulsión. Decídelo con un abogado.',
+      'La salida voluntaria te deja salir sin una orden de deportación, pero no borra los castigos de 3 y 10 años por presencia ilegal, y si no sales a tiempo se convierte en una orden de deportación. Decídelo con un abogado.',
     fear: 'Tengo miedo de regresar a mi país.',
     fearHelp: 'Queda solo en la página de la carpeta — nunca en la tarjeta. Díselo a tu abogado.',
     counselTitle: 'Tu abogado y persona de confianza',
@@ -147,7 +146,6 @@ export function DetentionSection({
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-foreground">{t.title}</h2>
-      <p className="rounded-md bg-caution-bg p-2 text-sm text-caution-fg">{t.draft}</p>
 
       <Section title={t.findTitle} help={t.findHelp}>
         <div className="grid gap-3 sm:grid-cols-2">

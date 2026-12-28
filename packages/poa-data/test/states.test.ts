@@ -3,6 +3,7 @@ import {
   DOCUMENT_PATH_LEGEND,
   getJurisdiction,
   isJurisdictionCode,
+  isPoaOffered,
   JURISDICTIONS,
 } from '../src/index';
 
@@ -27,10 +28,10 @@ describe('states.ts', () => {
     }
   });
 
-  it('matches the confirmed 28 / 21 / 2 split', () => {
+  it('matches the confirmed 30 / 19 / 2 split', () => {
     const count = (p: string) => JURISDICTIONS.filter((j) => j.documentPath === p).length;
-    expect(count('UNIVERSAL')).toBe(28);
-    expect(count('UNIVERSAL_PLUS_ADDENDUM')).toBe(21);
+    expect(count('UNIVERSAL')).toBe(30);
+    expect(count('UNIVERSAL_PLUS_ADDENDUM')).toBe(19);
     expect(count('STATE_FORM')).toBe(2);
   });
 
@@ -56,6 +57,11 @@ describe('states.ts', () => {
     for (const j of JURISDICTIONS.filter((x) => x.documentPath === 'UNIVERSAL')) {
       expect(j.upoaa, j.code).toBe(true);
     }
+  });
+
+  it('offers a power of attorney only where the form was checked against the statute', () => {
+    const offered = JURISDICTIONS.filter((j) => isPoaOffered(j.code)).map((j) => j.code);
+    expect(offered.sort()).toEqual(['MS', 'TN']);
   });
 
   it('isJurisdictionCode recognizes valid and rejects invalid codes', () => {

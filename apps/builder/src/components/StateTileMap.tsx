@@ -1,12 +1,17 @@
-import { DOCUMENT_PATH_LEGEND, type DocumentPath, JURISDICTIONS } from '@red-binder/poa-data';
+import {
+  DOCUMENT_PATH_LEGEND,
+  type DocumentPath,
+  isPoaOffered,
+  JURISDICTIONS,
+} from '@red-binder/poa-data';
 import type { Locale } from '../i18n/strings';
 import { cn } from '../lib/utils';
 
 const COLS = Math.max(...JURISDICTIONS.map((j) => j.tile.col)) + 1;
 
 // Literal class strings (Tailwind scans source — no dynamic construction). bg/border/text from the
-// path.* tokens that mirror states.ts. `verify` states render PENDING — never the documentPath
-// color — so the map makes no public claim about IN/PA until Taylor confirms (acceptance gate #1).
+// path.* tokens that mirror states.ts. A state we don't offer yet renders PENDING — never the
+// documentPath color — so the map makes no claim about it.
 const PATH_CLASSES: Record<DocumentPath, string> = {
   UNIVERSAL: 'bg-path-universalBg border-path-universal text-path-universal',
   UNIVERSAL_PLUS_ADDENDUM: 'bg-path-addendumBg border-path-addendum text-path-addendum',
@@ -26,11 +31,16 @@ const labelOf = (e: LegendLike, locale: Locale) => (locale === 'es' ? e.labelEs 
 const descOf = (e: LegendLike, locale: Locale) =>
   locale === 'es' ? e.descriptionEs : e.descriptionEn;
 
+// Explain only the colors that appear on the map today.
+const LEGEND = DOCUMENT_PATH_LEGEND.filter((e) =>
+  JURISDICTIONS.some((j) => isPoaOffered(j.code) && j.documentPath === e.path),
+);
+
 const PENDING_LEGEND = {
-  labelEn: 'Pending confirmation',
-  labelEs: 'Pendiente de confirmar',
-  descriptionEn: "We're confirming this state's classification.",
-  descriptionEs: 'Estamos confirmando la clasificación de este estado.',
+  labelEn: 'Not yet',
+  labelEs: 'Todavía no',
+  descriptionEn: "We're still checking this state's law.",
+  descriptionEs: 'Todavía estamos revisando la ley de este estado.',
 };
 
 export function StateTileMap({
@@ -75,7 +85,7 @@ export function StateTileMap({
       >
         {JURISDICTIONS.map((j) => {
           const isSel = j.code === selected;
-          const desc = j.verify
+          const desc = !isPoaOffered(j.code)
             ? descOf(PENDING_LEGEND, locale)
             : descOf(legendFor(j.documentPath), locale);
           return (
@@ -90,7 +100,7 @@ export function StateTileMap({
               className={cn(
                 'flex aspect-square items-center justify-center rounded border text-[10px] font-bold',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                j.verify ? PENDING_CLASS : PATH_CLASSES[j.documentPath],
+                !isPoaOffered(j.code) ? PENDING_CLASS : PATH_CLASSES[j.documentPath],
                 isSel && 'ring-2 ring-primary ring-offset-1',
               )}
             >
@@ -101,7 +111,7 @@ export function StateTileMap({
       </div>
 
       <ul className="space-y-1 text-sm">
-        {DOCUMENT_PATH_LEGEND.map((e) => (
+        {LEGEND.map((e) => (
           <li key={e.path} className="flex items-start gap-2">
             <span
               className="mt-1 h-3 w-3 shrink-0 rounded-sm border"
@@ -126,16 +136,16 @@ export function StateTileMap({
         <div
           className={cn(
             'rounded-lg border p-3 text-sm',
-            sel.verify
+            !isPoaOffered(sel.code)
               ? 'border-muted-foreground/40 bg-muted text-foreground'
               : 'border-success bg-success-bg text-success-fg',
           )}
         >
-          {sel.verify ? (
+          {!isPoaOffered(sel.code) ? (
             <p>
               {locale === 'es'
-                ? `Estamos confirmando la clasificación de ${sel.name}. Tu documento estará listo una vez confirmada.`
-                : `We're confirming ${sel.name}'s classification. Your document will be ready once it's confirmed.`}
+                ? `Todavía estamos revisando la ley de ${sel.name}. Por ahora no podemos crear este documento.`
+                : `We're still checking the law in ${sel.name}. We can't make this document yet.`}
             </p>
           ) : (
             <p>

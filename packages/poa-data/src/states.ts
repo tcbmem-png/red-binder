@@ -5,7 +5,7 @@
 // Classification confirmed with Taylor 2026-06-17 from docs/research/poa-portability-matrix-50-state.xlsx:
 //   - documentPath routes on the FINANCIAL POA framework (UPOAA column). The matrix's medical
 //     (UHCDA) data is carried for future use but does NOT drive v1 routing (no medical directive in v1).
-//   - Split: 28 UNIVERSAL (UPOAA "Adopted") / 21 UNIVERSAL_PLUS_ADDENDUM ("own statute") / 2 STATE_FORM (MS, TN).
+//   - Split: 30 UNIVERSAL (UPOAA "Adopted") / 19 UNIVERSAL_PLUS_ADDENDUM ("own statute") / 2 STATE_FORM (MS, TN).
 //   - PA, IN, MS confirmed NOT full UPOAA. MS/TN follow the older UDPAA and ship as STATE_FORM.
 //
 // DATA-CONFIDENCE CAVEAT (per the matrix "Read me" sheet): all rows are build/QA grade. Confirm
@@ -608,12 +608,13 @@ export const JURISDICTIONS: Jurisdiction[] = [
     code: 'OK',
     name: 'Oklahoma',
     tile: { row: 6, col: 3 },
-    documentPath: 'UNIVERSAL_PLUS_ADDENDUM',
-    upoaa: false,
+    documentPath: 'UNIVERSAL',
+    upoaa: true,
     uhcda: false,
     financialExecution: 'Neither required (notary recommended)',
     medicalExecution: '2 witnesses',
-    statutoryCite: OWN_STATUTE_CITE,
+    statutoryCite:
+      'Okla. Stat. tit. 58, § 3001 et seq. (Uniform Power of Attorney Act, eff. Nov. 1, 2021)',
     notaryAck: 'standard',
     specialTriggers: [],
     verify: false,
@@ -684,12 +685,13 @@ export const JURISDICTIONS: Jurisdiction[] = [
     code: 'SD',
     name: 'South Dakota',
     tile: { row: 3, col: 3 },
-    documentPath: 'UNIVERSAL_PLUS_ADDENDUM',
-    upoaa: false,
+    documentPath: 'UNIVERSAL',
+    upoaa: true,
     uhcda: false,
     financialExecution: 'Notary; no witnesses',
     medicalExecution: '2 witnesses OR notary',
-    statutoryCite: OWN_STATUTE_CITE,
+    statutoryCite:
+      'S.D. Codified Laws ch. 59-12 (Uniform Power of Attorney Act, eff. July 1, 2020)',
     notaryAck: 'standard',
     specialTriggers: [],
     verify: false,
@@ -846,6 +848,15 @@ export function getJurisdiction(code: string): Jurisdiction | undefined {
 // ---- documentPath legend (the tile-map key). Colors mirror the brand `path.*` tokens.
 //      ES strings are DRAFT, pending the phase-8 native review. ----
 
+/**
+ * States where the site makes a power of attorney today. Only Mississippi and Tennessee have a form
+ * checked against their own statute. Several other states need notices or an Agent's signature that
+ * the universal form lacks (PA, NY, DE, NH, CA at least). To open a state, check it against its
+ * statute, then add its code here.
+ */
+const POA_OFFERED = new Set(['MS', 'TN']);
+export const isPoaOffered = (code: string): boolean => POA_OFFERED.has(code);
+
 export interface PathLegendEntry {
   path: DocumentPath;
   color: string;
@@ -881,7 +892,7 @@ export const DOCUMENT_PATH_LEGEND: PathLegendEntry[] = [
     bg: '#E7ECF1',
     labelEn: "Your state's own form",
     labelEs: 'Formulario propio de tu estado',
-    descriptionEn: 'Your state requires its own official form.',
-    descriptionEs: 'Tu estado requiere su propio formulario oficial.',
+    descriptionEn: "We have a form written for your state's law.",
+    descriptionEs: 'Tenemos un formulario escrito para la ley de tu estado.',
   },
 ];

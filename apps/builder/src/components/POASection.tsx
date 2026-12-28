@@ -1,4 +1,4 @@
-import { getJurisdiction } from '@red-binder/poa-data';
+import { getJurisdiction, isPoaOffered } from '@red-binder/poa-data';
 import { useState } from 'react';
 import { POA_STRINGS, type Locale } from '../i18n/strings';
 import { cn } from '../lib/utils';
@@ -30,7 +30,7 @@ export function POASection({
   const [giftPower, setGiftPower] = useState(initial?.giftPower ?? false);
 
   // The map says a pending state's document isn't ready, so don't make one.
-  const pending = jurisdiction !== null && getJurisdiction(jurisdiction)?.verify === true;
+  const pending = jurisdiction !== null && !isPoaOffered(jurisdiction);
 
   // The state forms (MS, TN) have no gift clause, so asking there would promise something the
   // document doesn't do.

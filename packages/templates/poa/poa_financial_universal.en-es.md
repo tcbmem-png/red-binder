@@ -19,7 +19,7 @@ block below; confirm each against the official act text before this sheds the DR
 
 This Durable Power of Attorney lets another person (your "Agent") make financial decisions about your property and money. Your Agent may act whether or not you are able to act for yourself.
 
-This Power of Attorney is **durable**: it is not affected by your later disability, incapacity, detention, or removal from the United States, nor by the passage of time. It is built on the Uniform Power of Attorney Act (UPOAA) and is governed by the law of your state. Its acceptance-and-reliance terms — see the "Third-Party Reliance and Acceptance" article below — ask any bank or person to rely on it in good faith and hold them harmless for doing so, so that it is honored as widely as possible. It must be signed and notarized — and, to be honored everywhere, signed before **two disinterested adult witnesses** — before it has any effect. See the separate execution-instructions sheet.
+This Power of Attorney is **durable**: it is not affected by your later disability, incapacity, detention, or removal from the United States, nor by the passage of time. It is built on the Uniform Power of Attorney Act (UPOAA) and is governed by the law of your state. Its acceptance-and-reliance terms — see the "Third-Party Reliance and Acceptance" article below — ask any bank or person to rely on it in good faith and hold them harmless for doing so, so that it is honored as widely as possible. It must be signed and notarized — and signed before **two disinterested adult witnesses** — before it has any effect. See the separate execution-instructions sheet.
 
 ---
 
@@ -228,7 +228,7 @@ Printed Name
 
 # **WITNESSES**
 
-To be honored as widely as possible, this Power of Attorney is signed before **two disinterested adult witnesses**, neither of whom is my Agent. *(No state requires more than a notary plus two disinterested adult witnesses; signing to this standard clears every U.S. jurisdiction. See the execution-instructions sheet.)*
+To be honored as widely as possible, this Power of Attorney is signed before **two disinterested adult witnesses**, neither of whom is my Agent. See the execution-instructions sheet.
 
 We, the undersigned witnesses, declare that the Principal signed this Power of Attorney in our presence, appeared to be of sound mind, and was not acting under duress, fraud, or undue influence.
 
@@ -302,7 +302,7 @@ My Commission Expires: _______________________________
 - §§ 201(a)(1),(3),(4),(5),(6),(7),(8) hot powers (trust, survivorship, beneficiary, delegate, annuity waiver, fiduciary, disclaim) → **deliberately NOT granted**, per Taylor's 2026-06-17 decision.
 - **Article numbering:** the gift grant is intentionally un-numbered ("Additional Grant") so the numbered Articles I–XI stay continuous whether or not the gift is elected.
 
-**Execution standard.** Notary + two disinterested adult witnesses (neither the agent) clears every U.S. jurisdiction's minimum for a financial POA (per the 50-state portability matrix). The body is executed to that superset; per-state specifics ride on the execution-instructions sheet and, for UNIVERSAL_PLUS_ADDENDUM states, the state addendum.
+**Execution standard.** Notary + two disinterested adult witnesses (neither the agent) meets the witness and notary count in the 50-state matrix, but it does NOT clear every state. Pennsylvania and New York also need notices and the Agent's signature; Delaware and New Hampshire need a signed notice; California requires warnings on forms like this one. Not offered until each state is checked (`isPoaOffered` in poa-data). The body is executed to that superset; per-state specifics ride on the execution-instructions sheet and, for UNIVERSAL_PLUS_ADDENDUM states, the state addendum.
 
 **Token contract.** Name/agent tokens (`principal_*`, `agent_*`, `agent2_*`, `agent3_*`) source from `schema/core` (build phase 4). `{{governing_law_state}}` = the selected jurisdiction's name (always the principal's residence). `{{effective_*}}` are the effectiveness checkboxes; immediate is the default. `{{grant_gift_power}}` is set (truthy) ONLY when the principal elected the bounded gift power — the engine's `<!-- if:grant_gift_power -->` then renders the un-numbered "Additional Grant — Limited Gift Authority". Successor blocks are wrapped in hide-if-absent conditionals.
 
