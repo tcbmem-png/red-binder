@@ -61,7 +61,7 @@ describe('states.ts', () => {
 
   it('holds the power of attorney back in the known problem states, and only there', () => {
     const held = JURISDICTIONS.filter((j) => !isPoaOffered(j.code)).map((j) => j.code);
-    expect(held.sort()).toEqual(['CA', 'DE', 'FL', 'IN', 'ME', 'NH', 'NY', 'PA']);
+    expect(held.sort()).toEqual(['CA', 'DE', 'FL', 'IN', 'LA', 'ME', 'MI', 'NH', 'NY', 'PA']);
     expect(isPoaOffered('ZZ')).toBe(false);
   });
 

@@ -70,8 +70,8 @@ One Vercel project, this repo, **Root Directory `apps/builder`**. Vercel builds 
 `packages/*` as workspace dependencies (no publish step) and auto-deploys `main`.
 
 Ready to move to Cloudflare: `apps/builder/wrangler.jsonc` serves the same static files, with no
-server code. In a Workers build, set the root directory to `apps/builder`, the build command to
-`pnpm build`, and the deploy command to `npx wrangler deploy`.
+server code. In a Workers build, keep the root directory at `/`, set the build command to `pnpm build`,
+and the deploy command to `npx wrangler deploy -c apps/builder/wrangler.jsonc`.
 
 ## License
 

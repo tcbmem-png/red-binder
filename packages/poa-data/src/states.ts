@@ -852,7 +852,8 @@ export function getJurisdiction(code: string): Jurisdiction | undefined {
  * States where the site does NOT make a power of attorney, and why. Mississippi and Tennessee have
  * forms checked against their own statutes. Everywhere else gets the universal form, which has not
  * been checked state by state: Taylor's choice, 2026-12-28, was to offer it except where a problem
- * is known. To open a state, fix its problem and remove it here. If you learn of a new one, add it.
+ * is known. Later that day Taylor added LA and MI until their rules have been read. To open a state,
+ * fix its problem and remove it here. If you learn of a new one, add it.
  * (Reasons were read from published copies of the statutes. Confirm before relying on them.)
  */
 export const POA_HELD: Record<string, string> = {
@@ -860,7 +861,9 @@ export const POA_HELD: Record<string, string> = {
   DE: '12 Del. C. ch. 49A: signed notice at the front.',
   FL: 'Fla. Stat. §§ 709.2108, 709.2201: a springing power has no effect, and "do anything I could do" grants nothing.',
   IN: 'Ind. Code 30-5: sources conflict on how it must be signed.',
+  LA: 'Civ. Code art. 2997: some acts (loans, compromise, successions) need express authority the form lacks.',
   ME: '18-C M.R.S. § 5-905: not valid without set notices to the principal and the agent.',
+  MI: 'MCL 556.213: the agent signs an acknowledgment of duties before acting.',
   NH: 'RSA 564-E:105: signed disclosure statement.',
   NY: 'Gen. Oblig. Law § 5-1501B: set notices, and the agent must sign before a notary.',
   PA: '20 Pa.C.S. § 5601: signed notice, and the agent must sign an acknowledgment.',
