@@ -152,7 +152,7 @@ export function buildRenderInputs({
 
 /**
  * The G-28 client values: the name comes from coreTokens (apellido_paterno + materno → family,
- * given_names → given); the rest is normalized in g28Tokens. The engine fills Part 3 only — the
+ * given_names → given); the rest is normalized in g28Tokens. The engine fills Part 4 only — the
  * attorney/representative section and every signature stay blank.
  */
 export function buildG28Values(payload: Record<string, unknown>) {
@@ -171,7 +171,7 @@ export async function generateFiles(opts: GenerateOptions): Promise<SavedFile[]>
   // The G-28 is a filled AcroForm, not a markdown render, so it's produced outside renderDocuments,
   // and its ~490 KB form asset is lazy-loaded so it never weighs down the main bundle. Two paths,
   // both hard-gated by G28_FILLABLE_ENABLED:
-  //   • the standalone G-28 document — filled with the client's Part 3 info;
+  //   • the standalone G-28 document — filled with the client's Part 4 info;
   //   • the detention binder's opt-in "include a fillable blank G-28" — the untouched blank form.
   const wantsFilledG28 = opts.selected.includes('g28');
   const wantsBlankG28 =
