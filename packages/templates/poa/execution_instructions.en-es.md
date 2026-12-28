@@ -8,8 +8,8 @@ generated_date: {{generated_date}}
 
 *CÓMO FIRMAR TU PODER LEGAL*
 
-This sheet explains how to sign your **{{governing_law_state}}** Durable Financial Power of Attorney. Keep it with your binder. **It is not part of the Power of Attorney and grants nothing.**
-*Esta hoja explica cómo firmar tu Poder Duradero para Asuntos Financieros de {{governing_law_state}}. Guárdala en tu carpeta. **No es parte del Poder y no otorga nada.***
+This sheet explains how to sign your **{{governing_law_state}}** Durable Power of Attorney. Keep it with your binder. **It is not part of the Power of Attorney and grants nothing.**
+*Esta hoja explica cómo firmar tu Poder Duradero de {{governing_law_state}}. Guárdala en tu carpeta. **No es parte del Poder y no otorga nada.***
 
 ---
 
@@ -19,6 +19,9 @@ This sheet explains how to sign your **{{governing_law_state}}** Durable Financi
 
 Sign your Power of Attorney **in front of a notary public AND two adult witnesses**. Neither witness may be your Agent, and neither should be someone who benefits from your decisions.
 *Firma tu Poder **ante un notario público Y dos testigos adultos**. Ninguno de los testigos puede ser tu Agente, y ninguno debe ser alguien que se beneficie de tus decisiones.*
+
+The safest witnesses are not related to you, to your Agent, or to the notary.
+*Los testigos más seguros no son familiares tuyos, de tu Agente ni del notario.*
 
 Your state may ask for less. Signing this way gives a bank fewer reasons to say no. Some other states have their own notices or forms, so if your Agent will use this in another state, ask a lawyer there first.
 *Tu estado puede pedir menos. Firmar así le da a un banco menos razones para decir que no. Otros estados tienen sus propios avisos o formularios, así que si tu Agente va a usar este Poder en otro estado, pregunta primero a un abogado de allí.*

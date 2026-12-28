@@ -39,8 +39,8 @@ const LEGEND = DOCUMENT_PATH_LEGEND.filter((e) =>
 const PENDING_LEGEND = {
   labelEn: 'Not yet',
   labelEs: 'Todavía no',
-  descriptionEn: "We're still checking this state's law.",
-  descriptionEs: 'Todavía estamos revisando la ley de este estado.',
+  descriptionEn: "This state asks for things our form doesn't have yet.",
+  descriptionEs: 'Este estado pide cosas que nuestro formulario todavía no tiene.',
 };
 
 export function StateTileMap({
@@ -144,8 +144,8 @@ export function StateTileMap({
           {!isPoaOffered(sel.code) ? (
             <p>
               {locale === 'es'
-                ? `Todavía estamos revisando la ley de ${sel.name}. Por ahora no podemos crear este documento.`
-                : `We're still checking the law in ${sel.name}. We can't make this document yet.`}
+                ? `La ley de ${sel.name} pide cosas que nuestro formulario todavía no tiene. Por ahora no podemos crear este documento.`
+                : `The law in ${sel.name} asks for things our form doesn't have yet. We can't make this document yet.`}
             </p>
           ) : (
             <p>

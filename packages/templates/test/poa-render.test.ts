@@ -28,6 +28,16 @@ function splitAtTruncation(src: string): { body: string; tail: string } {
   return { body: src.slice(0, cut), tail: src.slice(cut) };
 }
 
+// Mo. Rev. Stat. § 404.705 and Kan. Stat. § 58-652 look for this title and this sentence.
+it('the universal form carries the title and sentence Missouri and Kansas ask for', () => {
+  const src = readFileSync(`${POA_DIR}/poa_financial_universal.en-es.md`, 'utf8');
+  const { body } = splitAtTruncation(src);
+  expect(body).toMatch(/^# \*\*DURABLE POWER OF ATTORNEY\*\*$/m);
+  expect(body).toContain(
+    'This is a durable power of attorney and the authority of my attorney in fact shall not terminate if I become disabled or incapacitated or in the event of later uncertainty as to whether I am dead or alive.',
+  );
+});
+
 describe('POA notary + durability render (gotcha f guard)', () => {
   for (const file of TEMPLATES) {
     const src = readFileSync(`${POA_DIR}/${file}`, 'utf8');

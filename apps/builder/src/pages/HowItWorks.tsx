@@ -41,7 +41,8 @@ function HowItWorksEn() {
         the van out of impound, deal with the school and the doctor, keep the household going. A
         power of attorney names that person and gives them that authority. It must be signed in
         front of a notary, under your state's rules, to work — printing it is the first step, not
-        the last. For now we make it for Mississippi and Tennessee only.
+        the last. We make it for most states, not all. Only the Mississippi and Tennessee forms were
+        checked against their own state's law, so elsewhere, show it to a lawyer there if you can.
       </p>
       <p>
         <strong>Red Binder Plan — the map for the people you trust.</strong> When the head of a
@@ -170,7 +171,9 @@ function HowItWorksEs() {
         la camioneta del corralón, tratar con la escuela y el doctor, mantener el hogar en marcha.
         Un poder legal nombra a esa persona y le da esa autoridad. Para que funcione, debe firmarse
         ante un notario, según las reglas de tu estado. Imprimirlo es el primer paso, no el último.
-        Por ahora solo lo hacemos para Mississippi y Tennessee.
+        Lo hacemos para la mayoría de los estados, no para todos. Solo los formularios de
+        Mississippi y Tennessee se revisaron conforme a la ley de su estado, así que en otros
+        estados muéstraselo a un abogado de allí si puedes.
       </p>
       <p>
         <strong>Plan de la Carpeta Roja: el mapa para la gente en quien confías.</strong> Cuando
