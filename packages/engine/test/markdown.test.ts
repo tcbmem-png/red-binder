@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseInline, prepareSource } from '../src/markdown';
+import { parseBlocks, parseInline, prepareSource } from '../src/markdown';
 import { makeResolver } from '../src/resolve';
 import { sanitizeValue } from '../src/sanitize';
 
