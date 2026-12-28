@@ -94,3 +94,11 @@ describe('makeResolver', () => {
     expect(r.has('photo')).toBe(true);
   });
 });
+
+describe('numbered lists with a Spanish line under each item', () => {
+  it('keeps counting instead of restarting at 1', () => {
+    const blocks = parseBlocks('1. one\n   *uno*\n2. two\n   *dos*\n3. three');
+    const starts = blocks.flatMap((b) => (b.b === 'list' ? [b.start] : []));
+    expect(starts).toEqual([1, 2, 3]);
+  });
+});
