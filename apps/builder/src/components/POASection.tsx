@@ -1,4 +1,4 @@
-import { isPoaOffered } from '@red-binder/poa-data';
+import { getJurisdiction, isPoaOffered } from '@red-binder/poa-data';
 import { useState } from 'react';
 import { POA_STRINGS, type Locale } from '../i18n/strings';
 import { cn } from '../lib/utils';
