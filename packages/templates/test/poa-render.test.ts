@@ -61,6 +61,11 @@ describe('POA notary + durability render (gotcha f guard)', () => {
       expect(plainBody).toMatch(/\bnot\b\s+(terminat|affect)/i); // "not terminated" / "NOT terminate" / "not affected"
     });
 
+    it(`${file}: says which language controls, in both languages`, () => {
+      expect(plainBody).toContain('If the two differ, the English controls.');
+      expect(plainBody).toContain('prevalece el inglés.');
+    });
+
     it(`${file}: the VERIFIED provenance heading is in the stripped tail (not principal-facing)`, () => {
       expect(tail).toMatch(/^#{1,6}[ \t]+.*VERIFIED/im);
     });
