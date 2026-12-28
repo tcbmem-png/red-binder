@@ -1,7 +1,7 @@
 # Form G-28 — source asset
 
 **Form G-28 — Notice of Entry of Appearance as Attorney or Accredited Representative**
-(DHS / USCIS, OMB No. 1615-0105, edition **09/17/18**). A public-domain U.S. government form.
+(DHS / USCIS, OMB No. 1615-0105, edition **09/14/26**). A public-domain U.S. government form.
 
 - **`g-28.pdf`** — the official fillable form from USCIS
   (`https://www.uscis.gov/sites/default/files/document/forms/g-28.pdf`). It ships with
@@ -17,7 +17,7 @@
 The app does **not** read these PDFs at runtime. The decrypted form is base64-embedded at
 `packages/engine/src/assets/g28.generated.ts` and filled **in the browser, with no network**
 (same pattern as the embedded fonts) by `packages/engine/src/g28.ts` → `fillG28()`. It fills the
-**Part 3 client fields only**; Part 1 (attorney), Part 2 (eligibility), the appearance-scope boxes,
+**Part 4 client fields only**; Part 1 (attorney), Part 2 (eligibility), Part 3 (appearance), Part 5 (consent),
 and every signature are left **blank** — the form is a starting point for the client's attorney to
 complete and sign, never filed by the client.
 

@@ -10,7 +10,7 @@
 // so they never clash or double-render with the core contact section.
 import { z } from 'zod';
 
-/** USPS 2-letter codes for the G-28 Part 3 state dropdown (50 states + DC). */
+/** USPS 2-letter codes for the G-28 Part 4 state dropdown (50 states + DC). */
 export const US_STATE_CODES = [
   'AL',
   'AK',
@@ -87,6 +87,9 @@ export const aNumberDigits = (raw: string): string => raw.replace(/\D/g, '').sli
 /** Digits of a phone — the G-28 daytime-phone field holds 10. */
 export const phoneDigits = (raw: string): string => raw.replace(/\D/g, '').slice(0, 10);
 
+/** First five digits of a ZIP: the G-28 box holds 5, so a ZIP+4 would not fit. */
+export const zipDigits = (raw: string): string => raw.replace(/\D/g, '').slice(0, 5);
+
 /**
  * Derive the G-28 client values from the payload, normalized to the form's field widths. The name is
  * NOT here — the app composes family/given from coreTokens (apellido_paterno + materno → family,
@@ -110,6 +113,6 @@ export function g28Tokens(data: Record<string, unknown>): {
     mailingStreet: str('mailing_street'),
     mailingCity: str('mailing_city'),
     mailingState: str('mailing_state'),
-    mailingZip: str('mailing_zip'),
+    mailingZip: zipDigits(str('mailing_zip')),
   };
 }
