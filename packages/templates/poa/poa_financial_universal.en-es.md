@@ -126,6 +126,9 @@ Phone: **{{agent3_phone}}**
 The meaning and effect of this Power of Attorney, and the authority of my Agent under it, are governed by the law of **{{governing_law_state}}**. *(UPOAA § 107 — meaning and effect determined by the jurisdiction indicated in the instrument.)*
 *El significado y el efecto de este Poder, y la autoridad de mi Agente conforme a él, se rigen por la ley de {{governing_law_state}}. (UPOAA § 107: el significado y el efecto los determina la jurisdicción indicada en el instrumento.)*
 
+This Power of Attorney is written in English and Spanish. If the two differ, the English controls.
+*Este Poder está escrito en inglés y en español. Si hay diferencias entre los dos, prevalece el inglés.*
+
 ---
 
 # **ARTICLE II — EFFECTIVENESS**
@@ -437,7 +440,7 @@ My Commission Expires: _______________________________
 
 **Title and durability wording.** The title is "DURABLE POWER OF ATTORNEY", and Article III opens with the sentence that Mo. Rev. Stat. § 404.705 and Kan. Stat. § 58-652 look for (authority continues through disability, incapacity, or uncertainty whether the principal is alive). Read through secondary copies; confirm against the official text.
 
-**Spanish.** Drafted 2026-12-28, largely from the verified `poa_ms` wording. Needs a fluent legal reader. The document does not say which language controls.
+**Spanish.** Drafted 2026-12-28, largely from the verified `poa_ms` wording. Needs a fluent legal reader. The English controls (Article I).
 
 **Execution standard.** Notary + two disinterested adult witnesses (neither the agent) meets the witness and notary count in the 50-state matrix, but it does NOT clear every state. The states where it is known to fall short are held (`POA_HELD` in poa-data). The body is executed to that superset; per-state specifics ride on the execution-instructions sheet and, for UNIVERSAL_PLUS_ADDENDUM states, the state addendum.
 
@@ -455,6 +458,5 @@ Redline of 2026-06-17 applied; this remains **DRAFT / NOT YET VERIFIED** pending
 4. **Springing warning (Article II).** Confirm the § 109(c) plain-language warning is the right strength.
 5. **§ 107 governing law = the principal's residence, always** (no forum-shopping); portability rides on the Article X reliance terms. Confirmed 2026-06-17; recorded for the file.
 6. ES drafted 2026-12-28 for your review and a fluent reader's.
-7. **Controlling language.** Say that the English controls if the two differ, or stay silent (as now, and as in `poa_ms`)?
-8. **Louisiana.** La. Civ. Code art. 2997 wants express authority for some acts (loans, compromise, successions). Article IV does not name them all. Offered anyway; add them, or hold the state?
-9. **Michigan** wants the agent to sign an acknowledgment of duties before acting (MCL 556.213). The form has none; as read, that does not void the agent's authority.
+7. **Controlling language.** Answered 2026-12-28: the English controls (Article I). The Mississippi and Tennessee forms still don't say.
+8. **Louisiana and Michigan.** Held 2026-12-28 until their rules are read (`POA_HELD`).
