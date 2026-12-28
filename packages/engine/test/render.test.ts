@@ -169,3 +169,19 @@ describe('renderDocuments (fan-out)', () => {
     expect(results.map((r) => r.filename)).toEqual(['a.pdf', 'b.pdf']);
   });
 });
+
+describe('wallet card with a second language', () => {
+  const card = (source: string) =>
+    renderDocument({
+      template: { id: 'card', format: 'wallet-card', source },
+      data: {},
+      locale: 'bilingual',
+    });
+
+  it('puts each front/back pair on its own sheet', async () => {
+    const one = 'front\n\n<!-- pagebreak -->\n\nback';
+    expect(await pageCount((await card(one)).bytes)).toBe(1);
+    const two = `${one}\n\n<!-- pagebreak -->\n\nfrente\n\n<!-- pagebreak -->\n\nreverso`;
+    expect(await pageCount((await card(two)).bytes)).toBe(2);
+  });
+});

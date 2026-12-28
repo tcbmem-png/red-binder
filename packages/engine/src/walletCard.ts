@@ -11,7 +11,8 @@
 // print check; if a real print shows otherwise, rotating the back panel is the one change.
 //
 // Panels are taken from the template's `<!-- pagebreak -->`-separated segments: first = front,
-// second = back. Content overflowing a panel is clipped (templates keep the card minimal).
+// second = back. Each further pair of segments is another card on its own sheet (the same card in
+// Spanish). Content overflowing a panel is clipped (templates keep the card minimal).
 import { type PDFDocument, type PDFFont, type PDFImage } from 'pdf-lib';
 import type { Block } from './markdown';
 import type { Resolver } from './resolve';
@@ -29,6 +30,20 @@ const FOLD_CAPTION_ES =
   'Imprime. Corta en la línea sólida. Dobla en la línea punteada. Pega con cinta o plastifícalo.';
 
 export function renderWalletCard(
+  pdf: PDFDocument,
+  panels: Block[][],
+  resolver: Resolver,
+  reg: PDFFont,
+  bold: PDFFont,
+  images: Map<string, PDFImage>,
+  caption?: { en?: string; es?: string },
+): void {
+  for (let i = 0; i < Math.max(panels.length, 1); i += 2) {
+    renderSheet(pdf, panels.slice(i, i + 2), resolver, reg, bold, images, caption);
+  }
+}
+
+function renderSheet(
   pdf: PDFDocument,
   panels: Block[][],
   resolver: Resolver,

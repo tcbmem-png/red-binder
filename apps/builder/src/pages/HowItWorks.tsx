@@ -3,7 +3,6 @@ import { Link } from '../lib/router';
 
 /**
  * Explainer — /how-it-works. Copy is verbatim from the hand-off (§3).
- * The Spanish page shows the "Pocket Plan" section in English until its legal wording is approved.
  */
 export function HowItWorks({ locale }: { locale: Locale }) {
   return locale === 'es' ? <HowItWorksEs /> : <HowItWorksEn />;
@@ -42,7 +41,7 @@ function HowItWorksEn() {
         the van out of impound, deal with the school and the doctor, keep the household going. A
         power of attorney names that person and gives them that authority. It must be signed in
         front of a notary, under your state's rules, to work — printing it is the first step, not
-        the last.
+        the last. For now we make it for Mississippi and Tennessee only.
       </p>
       <p>
         <strong>Red Binder Plan — the map for the people you trust.</strong> When the head of a
@@ -89,7 +88,7 @@ function HowItWorksEn() {
   );
 }
 
-/** Legal wording, signed off by counsel. Do not edit or translate without approval. */
+/** Legal wording. Do not edit either language without counsel's approval. */
 function PocketPlanEn() {
   return (
     <section>
@@ -112,8 +111,8 @@ function PocketPlanEn() {
         <strong>even if you have decided you want to leave</strong> — even if you're done fighting
         and you just want to go home — what you sign still matters enormously. There is a lawful way
         to leave that does <strong>not</strong> leave a removal order on your record:{' '}
-        <strong>voluntary departure.</strong> You ask a judge for it, with a lawyer. It is not a
-        form an officer hands you. Same exit — a very different future.
+        <strong>voluntary departure.</strong> You ask for it with a lawyer's help, usually from a
+        judge. Do not sign a form an officer hands you. Same exit — a very different future.
       </p>
       <p>
         So the rule on the card is simple:{' '}
@@ -171,6 +170,7 @@ function HowItWorksEs() {
         la camioneta del corralón, tratar con la escuela y el doctor, mantener el hogar en marcha.
         Un poder legal nombra a esa persona y le da esa autoridad. Para que funcione, debe firmarse
         ante un notario, según las reglas de tu estado. Imprimirlo es el primer paso, no el último.
+        Por ahora solo lo hacemos para Mississippi y Tennessee.
       </p>
       <p>
         <strong>Plan de la Carpeta Roja: el mapa para la gente en quien confías.</strong> Cuando
@@ -189,10 +189,7 @@ function HowItWorksEs() {
         blanco para que la complete y la firme. No lo presentes tú.
       </p>
 
-      <p className="rb-fineprint">Por ahora, esta parte está en inglés:</p>
-      <div lang="en">
-        <PocketPlanEn />
-      </div>
+      <PocketPlanEs />
 
       <h2>Lo que esto no puede hacer</h2>
       <p>
@@ -217,5 +214,56 @@ function HowItWorksEs() {
         Law. Creado por Taylor C. Berger, abogado (MS/TN).
       </p>
     </article>
+  );
+}
+
+function PocketPlanEs() {
+  return (
+    <section>
+      <h2>El Plan de Bolsillo y la única decisión que no se puede deshacer</h2>
+      <p>
+        Si ICE te detiene, los oficiales te van a presionar para que firmes papeles. Pueden decirte
+        que firmar te saca más rápido, o que si no firmas vas a pasar meses detenido. Lo que
+        normalmente te ponen enfrente es una <strong>orden de deportación estipulada</strong>{' '}
+        (stipulated order of removal): un acuerdo para ser deportado sin ver nunca a un juez.
+      </p>
+      <p>
+        Esto es lo que casi nadie sabe: firmar ese papel deja una{' '}
+        <strong>orden de deportación</strong> en tu historial. Esa orden puede impedirte regresar
+        por 5, 10 o 20 años, a veces por el resto de tu vida, y puede convertir un regreso futuro en
+        un delito. Te deporta más o menos igual de rápido que la alternativa legal. El daño que
+        queda es mucho peor.
+      </p>
+      <p>
+        Y esta es la parte para pensar con calma:{' '}
+        <strong>aunque hayas decidido que quieres irte</strong>, aunque ya no quieras pelear y solo
+        quieras volver a casa, lo que firmas importa muchísimo. Hay una forma legal de irte que{' '}
+        <strong>no</strong> deja una orden de deportación en tu historial: la{' '}
+        <strong>salida voluntaria</strong> (voluntary departure). La pides con la ayuda de un
+        abogado, normalmente a un juez. No firmes un formulario que te dé un oficial. La misma
+        salida, un futuro muy distinto.
+      </p>
+      <p>
+        Por eso la regla de la tarjeta es sencilla:{' '}
+        <strong>no firmes nada que te dé un oficial hasta hablar con un abogado</strong>, sobre todo
+        un papel que diga "stipulation" (estipulación), "removal order" (orden de deportación),
+        "voluntary departure" (salida voluntaria) o "waiver" (renuncia). Si tienes miedo de regresar
+        a tu país, nunca firmes un papel que diga que no tienes miedo. Nadie puede obligarte a
+        firmar.
+      </p>
+      <p>
+        El Plan de Bolsillo tiene dos partes. Una <strong>tarjeta que llevas contigo</strong>: qué
+        decir, la única regla, y nada que pueda identificarte si te la quitan. Y una{' '}
+        <strong>página de la carpeta</strong>, guardada en casa y con alguien de confianza, con lo
+        que un abogado necesita para encontrarte y actuar rápido: tu nombre legal completo y todas
+        las formas de escribirlo, tu fecha de nacimiento, tu país de nacimiento, un número A si
+        tienes uno, y a quién llamar.
+      </p>
+      <p>
+        El límite honesto: esta tarjeta no puede detener una deportación y no es un abogado. Lo que
+        hace es ayudarte a evitar un error, firmar y perder tu derecho a ver a un juez, y ayudar a
+        tu gente a llegar rápido a un abogado.
+      </p>
+    </section>
   );
 }
