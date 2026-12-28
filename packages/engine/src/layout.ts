@@ -256,7 +256,7 @@ export class Layouter {
           this.y -= this.sizes.paraGap;
           break;
         case 'list':
-          this.drawList(blk.ordered, blk.items);
+          this.drawList(blk.ordered, blk.items, blk.start);
           break;
         case 'table':
           this.drawTable(blk.header, blk.rows);
@@ -307,7 +307,7 @@ export class Layouter {
     }
   }
 
-  private drawList(ordered: boolean, items: Inline[][]): void {
+  private drawList(ordered: boolean, items: Inline[][], start = 1): void {
     const size = this.sizes.body;
     const lh = size * this.sizes.lineFactor;
     const indent = this.sizes.listIndent;
@@ -316,7 +316,7 @@ export class Layouter {
       if (!this.ensure(lh)) return;
       const baseline = this.y - size;
       if (ordered) {
-        this.cur().drawText(`${idx + 1}.`, {
+        this.cur().drawText(`${start + idx}.`, {
           x: this.frame.x0 + 1,
           y: baseline,
           size,

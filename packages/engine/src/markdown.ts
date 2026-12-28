@@ -21,7 +21,7 @@ export type Inline = TextRun | TokenRun;
 export type Block =
   | { b: 'heading'; level: 1 | 2 | 3 | 4; runs: Inline[] }
   | { b: 'paragraph'; runs: Inline[] }
-  | { b: 'list'; ordered: boolean; items: Inline[][] }
+  | { b: 'list'; ordered: boolean; start?: number; items: Inline[][] }
   | { b: 'table'; header: Inline[][]; rows: Inline[][][] }
   | { b: 'hr' }
   | { b: 'image'; token: string };
@@ -184,6 +184,8 @@ export function parseBlocks(segment: string): Block[] {
     }
 
     if (OL_RE.test(trimmed)) {
+      // Keep the written number: a Spanish line under each item splits one list into several.
+      const start = parseInt(trimmed, 10);
       const items: Inline[][] = [];
       while (i < lines.length) {
         const m = OL_RE.exec((lines[i] ?? '').trim());
@@ -191,7 +193,7 @@ export function parseBlocks(segment: string): Block[] {
         items.push(parseInline(m[1] ?? ''));
         i++;
       }
-      blocks.push({ b: 'list', ordered: true, items });
+      blocks.push({ b: 'list', ordered: true, start, items });
       continue;
     }
 
