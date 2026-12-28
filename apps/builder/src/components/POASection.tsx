@@ -1,3 +1,4 @@
+import { getJurisdiction } from '@red-binder/poa-data';
 import { useState } from 'react';
 import { POA_STRINGS, type Locale } from '../i18n/strings';
 import { cn } from '../lib/utils';
@@ -27,6 +28,14 @@ export function POASection({
     initial?.effectiveness ?? 'immediately',
   );
   const [giftPower, setGiftPower] = useState(initial?.giftPower ?? false);
+
+  // The map says a pending state's document isn't ready, so don't make one.
+  const pending = jurisdiction !== null && getJurisdiction(jurisdiction)?.verify === true;
+
+  // The state forms (MS, TN) have no gift clause, so asking there would promise something the
+  // document doesn't do.
+  const asksGifts =
+    jurisdiction !== null && getJurisdiction(jurisdiction)?.documentPath !== 'STATE_FORM';
 
   return (
     <div className="space-y-6">
@@ -66,20 +75,22 @@ export function POASection({
         </div>
       </Section>
 
-      <Section title={locale === 'es' ? 'Regalos (opcional)' : 'Gifts (optional)'}>
-        <label className="flex items-start gap-3">
-          <input
-            type="checkbox"
-            checked={giftPower}
-            onChange={(e) => setGiftPower(e.target.checked)}
-            className="mt-1 h-5 w-5 accent-binder"
-          />
-          <span>
-            <span className="block font-bold text-foreground">{t.giftLabel}</span>
-            <span className="block text-sm text-muted-foreground">{t.giftHelp}</span>
-          </span>
-        </label>
-      </Section>
+      {asksGifts && (
+        <Section title={locale === 'es' ? 'Regalos (opcional)' : 'Gifts (optional)'}>
+          <label className="flex items-start gap-3">
+            <input
+              type="checkbox"
+              checked={giftPower}
+              onChange={(e) => setGiftPower(e.target.checked)}
+              className="mt-1 h-5 w-5 accent-binder"
+            />
+            <span>
+              <span className="block font-bold text-foreground">{t.giftLabel}</span>
+              <span className="block text-sm text-muted-foreground">{t.giftHelp}</span>
+            </span>
+          </label>
+        </Section>
+      )}
 
       <div className="flex items-center gap-3">
         <button
@@ -91,8 +102,11 @@ export function POASection({
         </button>
         <button
           type="button"
-          disabled={!jurisdiction}
-          onClick={() => jurisdiction && onContinue({ jurisdiction, effectiveness, giftPower })}
+          disabled={!jurisdiction || pending}
+          onClick={() =>
+            jurisdiction &&
+            onContinue({ jurisdiction, effectiveness, giftPower: asksGifts && giftPower })
+          }
           className={cn(
             'inline-flex h-11 items-center justify-center rounded-md px-6 font-bold',
             'bg-primary text-primary-foreground hover:opacity-90',
@@ -104,6 +118,7 @@ export function POASection({
         </button>
         {!jurisdiction && <p className="text-sm text-muted-foreground">{t.needState}</p>}
       </div>
+      {pending && <p className="text-sm text-muted-foreground">{t.pendingState}</p>}
     </div>
   );
 }

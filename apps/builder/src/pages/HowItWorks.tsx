@@ -1,10 +1,15 @@
+import type { Locale } from '../i18n/strings';
 import { Link } from '../lib/router';
 
 /**
- * Explainer — /how-it-works. Copy is verbatim from the hand-off (§3); EN v1, ES is Phase 8.
- * The "Pocket Plan" section keeps the amber DRAFT chip until the legal wording is signed (§2).
+ * Explainer — /how-it-works. Copy is verbatim from the hand-off (§3).
+ * The Spanish page shows the "Pocket Plan" section in English until its legal wording is approved.
  */
-export function HowItWorks() {
+export function HowItWorks({ locale }: { locale: Locale }) {
+  return locale === 'es' ? <HowItWorksEs /> : <HowItWorksEn />;
+}
+
+function HowItWorksEn() {
   return (
     <article className="rb-prose">
       <h1>How it works</h1>
@@ -30,7 +35,7 @@ export function HowItWorks() {
       </p>
       <p>Free. Bilingual. Nothing kept.</p>
 
-      <h2>The three documents</h2>
+      <h2>The documents</h2>
       <p>
         <strong>Power of attorney — who handles money and home.</strong> If you're detained or can't
         be there, someone you trust needs to be able to act: pay the rent, get into the bank, get
@@ -50,51 +55,13 @@ export function HowItWorks() {
         <strong>Pocket Plan — the card you carry, and the plan that finds you.</strong> The one
         below. Read it slowly.
       </p>
+      <p>
+        <strong>G-28 — a head start for your lawyer.</strong> The government form a lawyer uses to
+        speak for you, filled in with your information. The lawyer's part stays blank for them to
+        complete and sign. Do not file it yourself.
+      </p>
 
-      <section>
-        <h2>The Pocket Plan — and the one decision that can't be undone</h2>
-        <p>
-          If ICE detains you, officers will push you to sign papers. They may tell you signing gets
-          you out faster, or that if you don't sign you'll sit in detention for months. What they
-          usually put in front of you is a <strong>stipulated order of removal</strong> — an
-          agreement to be deported without ever seeing a judge.
-        </p>
-        <p>
-          Here is what most people don't know: signing that paper leaves a{' '}
-          <strong>removal order</strong> on your record. That order can bar you from coming back for
-          5, 10, or 20 years — sometimes for the rest of your life — and it can turn a future return
-          into a crime. It deports you about as fast as the lawful alternative. The lasting damage
-          is far worse.
-        </p>
-        <p>
-          And this is the part to sit with:{' '}
-          <strong>even if you have decided you want to leave</strong> — even if you're done fighting
-          and you just want to go home — what you sign still matters enormously. There is a lawful
-          way to leave that does <strong>not</strong> leave a removal order on your record:{' '}
-          <strong>voluntary departure.</strong> You ask a judge for it, with a lawyer. It is not a
-          form an officer hands you. Same exit — a very different future.
-        </p>
-        <p>
-          So the rule on the card is simple:{' '}
-          <strong>do not sign anything an officer hands you until you talk to a lawyer</strong> —
-          especially a paper that says "stipulation," "removal order," "voluntary departure," or
-          "waiver." If you're afraid to return to your country, never sign a paper saying you have
-          no fear. No one can force you to sign.
-        </p>
-        <p>
-          The Pocket Plan is two pieces. A <strong>card you carry</strong> — what to say, the one
-          rule, and nothing on it that could identify you if it's taken. And a{' '}
-          <strong>binder page</strong>, kept at home and with someone you trust, holding what a
-          lawyer needs to find you and act for you fast: your full legal name and every spelling of
-          it, your date of birth, your country of birth, an A-number if you have one, and the people
-          to call.
-        </p>
-        <p>
-          Honest limit: this card can't stop a deportation, and it isn't a lawyer. What it does is
-          help you avoid one mistake — signing away your right to see a judge — and help your people
-          reach a lawyer fast.
-        </p>
-      </section>
+      <PocketPlanEn />
 
       <h2>What this can't do</h2>
       <p>
@@ -117,6 +84,137 @@ export function HowItWorks() {
         does not make us your lawyers. A power of attorney must be signed and notarized to be
         effective. For advice about your situation, talk to a licensed attorney. A TCB Law
         initiative — built by Taylor C. Berger, attorney (MS/TN).
+      </p>
+    </article>
+  );
+}
+
+/** Legal wording, signed off by counsel. Do not edit or translate without approval. */
+function PocketPlanEn() {
+  return (
+    <section>
+      <h2>The Pocket Plan — and the one decision that can't be undone</h2>
+      <p>
+        If ICE detains you, officers will push you to sign papers. They may tell you signing gets
+        you out faster, or that if you don't sign you'll sit in detention for months. What they
+        usually put in front of you is a <strong>stipulated order of removal</strong> — an agreement
+        to be deported without ever seeing a judge.
+      </p>
+      <p>
+        Here is what most people don't know: signing that paper leaves a{' '}
+        <strong>removal order</strong> on your record. That order can bar you from coming back for
+        5, 10, or 20 years — sometimes for the rest of your life — and it can turn a future return
+        into a crime. It deports you about as fast as the lawful alternative. The lasting damage is
+        far worse.
+      </p>
+      <p>
+        And this is the part to sit with:{' '}
+        <strong>even if you have decided you want to leave</strong> — even if you're done fighting
+        and you just want to go home — what you sign still matters enormously. There is a lawful way
+        to leave that does <strong>not</strong> leave a removal order on your record:{' '}
+        <strong>voluntary departure.</strong> You ask a judge for it, with a lawyer. It is not a
+        form an officer hands you. Same exit — a very different future.
+      </p>
+      <p>
+        So the rule on the card is simple:{' '}
+        <strong>do not sign anything an officer hands you until you talk to a lawyer</strong> —
+        especially a paper that says "stipulation," "removal order," "voluntary departure," or
+        "waiver." If you're afraid to return to your country, never sign a paper saying you have no
+        fear. No one can force you to sign.
+      </p>
+      <p>
+        The Pocket Plan is two pieces. A <strong>card you carry</strong> — what to say, the one
+        rule, and nothing on it that could identify you if it's taken. And a{' '}
+        <strong>binder page</strong>, kept at home and with someone you trust, holding what a lawyer
+        needs to find you and act for you fast: your full legal name and every spelling of it, your
+        date of birth, your country of birth, an A-number if you have one, and the people to call.
+      </p>
+      <p>
+        Honest limit: this card can't stop a deportation, and it isn't a lawyer. What it does is
+        help you avoid one mistake — signing away your right to see a judge — and help your people
+        reach a lawyer fast.
+      </p>
+    </section>
+  );
+}
+
+function HowItWorksEs() {
+  return (
+    <article className="rb-prose">
+      <h1>Cómo funciona</h1>
+
+      <h2>Qué es esto</h2>
+      <p className="lead">
+        El Proyecto La Carpeta Roja es un conjunto de herramientas gratuitas para familias
+        inmigrantes y de estatus mixto. Llenas un formulario corto una sola vez y crea documentos
+        que puedes imprimir, firmar y guardar: un plan para el día en que alguien no vuelva a casa.
+      </p>
+      <p>
+        No va a detener lo que está pasando. Puede ayudar a una familia a estar un poco menos
+        perdida en el peor día de su vida.
+      </p>
+      <p>No arreglamos el sistema. Te ayudamos a estar listo.</p>
+
+      <h2>Cómo funciona</h2>
+      <p>
+        Elige lo que necesitas. Escribe tu información una sola vez. Imprime los documentos. Todo
+        pasa en tu propio dispositivo: no hay cuenta, no hay base de datos, y nada de lo que
+        escribes se envía ni se guarda. El código es abierto, así que cualquiera puede comprobarlo,
+        y cualquiera puede usarlo para hacer lo mismo en su propia ciudad.
+      </p>
+      <p>Gratis. Bilingüe. No guardamos nada.</p>
+
+      <h2>Los documentos</h2>
+      <p>
+        <strong>Poder legal: quién maneja el dinero y la casa.</strong> Si te detienen o no puedes
+        estar, alguien de tu confianza necesita poder actuar: pagar la renta, entrar al banco, sacar
+        la camioneta del corralón, tratar con la escuela y el doctor, mantener el hogar en marcha.
+        Un poder legal nombra a esa persona y le da esa autoridad. Para que funcione, debe firmarse
+        ante un notario, según las reglas de tu estado. Imprimirlo es el primer paso, no el último.
+      </p>
+      <p>
+        <strong>Plan de la Carpeta Roja: el mapa para la gente en quien confías.</strong> Cuando
+        falta quien sostiene el hogar, las preguntas llegan rápido. Quién se queda con los niños.
+        Dónde están los papeles, las contraseñas, los nombres. A quién llamar primero. El Plan de la
+        Carpeta Roja lo anota todo en un solo lugar, para que una persona de confianza pueda ayudar
+        sin adivinar. De color vivo, en el estante, fácil de encontrar en la oscuridad.
+      </p>
+      <p>
+        <strong>Plan de Bolsillo: la tarjeta que llevas y el plan que te encuentra.</strong> Es el
+        que sigue abajo. Léelo despacio.
+      </p>
+      <p>
+        <strong>G-28: un adelanto para tu abogado.</strong> El formulario del gobierno que un
+        abogado usa para hablar por ti, con tu información ya puesta. La parte del abogado queda en
+        blanco para que la complete y la firme. No lo presentes tú.
+      </p>
+
+      <p className="rb-fineprint">Por ahora, esta parte está en inglés:</p>
+      <div lang="en">
+        <PocketPlanEn />
+      </div>
+
+      <h2>Lo que esto no puede hacer</h2>
+      <p>
+        No detiene una grúa. No contesta los correos que nadie responde. No trae a nadie de vuelta.
+        No te vamos a decir que arregla algo. Es una manera de estar un poco menos perdido, y algo
+        que puedes darle a un vecino para que haga lo mismo.
+      </p>
+
+      <h2>Para organizadores y vecinos</h2>
+      <p>Es gratis y abierto. Úsalo en tu ciudad, para tu gente.</p>
+      <p>
+        <Link to="/start-one" className="rb-cta">
+          Empieza uno en tu ciudad
+        </Link>
+      </p>
+
+      <hr className="rb-rule" />
+      <p className="rb-fineprint">
+        No es asesoría legal. Usar esta herramienta no crea una relación de abogado y cliente, y no
+        nos convierte en tus abogados. Un poder legal debe firmarse y notarizarse para tener efecto.
+        Para consejo sobre tu situación, habla con un abogado con licencia. Una iniciativa de TCB
+        Law. Creado por Taylor C. Berger, abogado (MS/TN).
       </p>
     </article>
   );

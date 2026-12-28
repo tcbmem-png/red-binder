@@ -9,7 +9,7 @@
 // home address or an agent name onto the card or binder, by slicing — backed by the template floor
 // test and the slice tests in generate.test.ts.
 import { type RenderInput, renderDocuments } from '@red-binder/engine';
-import { downloadResults } from '@red-binder/engine/browser';
+import { type SavedFile, toSavedFiles } from '@red-binder/engine/browser';
 import {
   coreTokens,
   detentionTokens,
@@ -89,7 +89,8 @@ export function buildRenderInputs({
     if (jur?.documentPath === 'UNIVERSAL_PLUS_ADDENDUM') {
       inputs.push({
         template: { id: `state-notice-${jur.code}`, source: stateAddendum },
-        data: { state_quirk_note: jur.notes },
+        // jur.notes are working notes for the people building this. Never print them.
+        data: {},
         injected,
         locale: 'bilingual',
       });
@@ -163,8 +164,8 @@ export function buildG28Values(payload: Record<string, unknown>) {
   };
 }
 
-/** Render every selected document and hand each to the browser as its own file. Client-side only. */
-export async function generateAndDownload(opts: GenerateOptions): Promise<number> {
+/** Render every selected document as its own file, ready to save. Client-side only. */
+export async function generateFiles(opts: GenerateOptions): Promise<SavedFile[]> {
   const results = await renderDocuments(buildRenderInputs(opts));
 
   // The G-28 is a filled AcroForm, not a markdown render, so it's produced outside renderDocuments,
@@ -181,6 +182,5 @@ export async function generateAndDownload(opts: GenerateOptions): Promise<number
     if (wantsBlankG28) results.push(getBlankG28());
   }
 
-  downloadResults(results);
-  return results.length;
+  return toSavedFiles(results);
 }

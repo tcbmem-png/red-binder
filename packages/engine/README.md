@@ -7,7 +7,7 @@ everything else is content or UI built on top of it.
 
 1. **Browser-safe.** No `window`, no `fs`, no network, no server-only dependency. The
    identical code runs in the browser — this is what makes the privacy floor real.
-   (The single browser-coupled helper, `downloadResults`, lives in its own `./browser`
+   (The browser-coupled helpers, `toSavedFiles` and `downloadFiles`, live in their own `./browser`
    entry so the core stays pure.)
 2. **Fan-out over one payload.** The app enters core facts once and calls the engine once
    per selected document, each call reading the slice of the payload its template needs.
@@ -18,7 +18,8 @@ everything else is content or UI built on top of it.
 renderDocument(input: RenderInput): Promise<RenderResult>;
 renderDocuments(inputs: RenderInput[]): Promise<RenderResult[]>;   // fan-out convenience
 // from @red-binder/engine/browser:
-downloadResults(results: RenderResult[], opts?: { zipName?: string }): void;
+toSavedFiles(results: RenderResult[]): SavedFile[];   // local blob: links, nothing uploaded
+downloadFiles(files: SavedFile[]): Promise<void>;
 ```
 
 Once this contract is frozen (build phase 2), changing it is the expensive move. The

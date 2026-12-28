@@ -50,6 +50,7 @@ export interface Jurisdiction {
   specialTriggers: string[];
   /** A specific claim on this row still needs primary-source confirmation before public display. */
   verify: boolean;
+  /** Working notes for maintainers. NEVER shown or printed to the person using the site. */
   notes: string;
 }
 

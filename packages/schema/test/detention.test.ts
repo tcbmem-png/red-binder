@@ -50,7 +50,8 @@ describe('detentionTokens', () => {
     expect(t.lawyer_name).toBe('TCB Law');
     expect(t.lawyer_has_signed_g28).toBe(true);
     expect(t.trusted_person).toBe('Rosa');
-    expect(t.has_authorization).toBe(true);
+    // Naming someone is not signing: the box stays empty for the person to tick by hand.
+    expect(t.has_authorization).toBe(false);
   });
 
   it('reports no authorization and omits empty tokens when nothing is provided', () => {

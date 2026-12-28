@@ -1,3 +1,5 @@
+import type { Locale } from '../i18n/strings';
+
 // This page documents the very no-storage scan that guards the app — and gate #3
 // (apps/builder/test/generate.test.ts) scans every src file for these exact API names. We
 // assemble the scanned names from fragments so the page doesn't trip its own gate; the rendered
@@ -17,8 +19,12 @@ const SCANNED_APIS = [
   SEND_BEACON,
 ].join(' / ');
 
-/** Privacy & open source — /how-its-built. Copy is verbatim from the hand-off (§4); EN v1, ES Phase 8. */
-export function HowItsBuilt() {
+/** Privacy & open source — /how-its-built. Copy is verbatim from the hand-off (§4). */
+export function HowItsBuilt({ locale }: { locale: Locale }) {
+  return locale === 'es' ? <HowItsBuiltEs /> : <HowItsBuiltEn />;
+}
+
+function HowItsBuiltEn() {
   return (
     <article className="rb-prose">
       <h1>Privacy &amp; how it's built</h1>
@@ -143,6 +149,143 @@ export function HowItsBuilt() {
       <hr className="rb-rule" />
       <p className="rb-fineprint">
         A TCB Law initiative — built by Taylor C. Berger, attorney (MS/TN).
+      </p>
+    </article>
+  );
+}
+
+function HowItsBuiltEs() {
+  return (
+    <article className="rb-prose">
+      <h1>Privacidad y cómo está hecho</h1>
+
+      <p className="lead">
+        La Carpeta Roja no es un producto que vendemos. Es{' '}
+        <strong>infraestructura cívica abierta</strong>: una herramienta gratuita y verificable que
+        cualquier ciudad, grupo de ayuda legal u organizador puede leer, revisar, copiar y usar para
+        sus propios vecinos. Aquí explicamos cómo está hecha y cómo comprobar que lo que decimos
+        sobre la privacidad es cierto.
+      </p>
+      <p>
+        Casi todas las páginas de "respetamos tu privacidad" son una promesa. Esta describe cómo
+        está construido el sitio, y puedes verificar cada línea.
+      </p>
+
+      <h2>En pocas palabras</h2>
+      <p>
+        Esta aplicación no recopila nada, no guarda nada y no envía a ningún lado lo que escribes.
+        Todo pasa en tu navegador, en tu dispositivo. No hay cuenta, ni base de datos, ni servidor
+        que reciba tu información. Los documentos se crean en tu navegador y tú los guardas o los
+        imprimes. Nosotros nunca los vemos.
+      </p>
+      <p>
+        Por qué importa: no hay datos que alguien pueda perder, filtrar, robar, pedir con una orden
+        o ser obligado a entregar. El registro más seguro es el que nunca se creó.
+      </p>
+
+      <h2>Cómo funciona en realidad</h2>
+      <ul>
+        <li>
+          <strong>Sitio estático, sin servidor propio.</strong> La aplicación son archivos fijos.
+          Cuando tu navegador carga la página, lo que escribes no toca ningún servidor nuestro. Los
+          campos viven en la memoria de tu pestaña; el PDF se arma en tu dispositivo (pdf-lib) y tu
+          navegador lo descarga.
+        </li>
+        <li>
+          <strong>Nada se conserva.</strong> No usamos <code>{LOCAL_STORAGE}</code>,{' '}
+          <code>{SESSION_STORAGE}</code>, <code>{INDEXED_DB}</code> ni cookies para guardar lo que
+          escribes. Cierra la pestaña y desaparece. (Si algún día hubiera guardado automático en tu
+          dispositivo, sería opcional, avisado y se borraría con un toque. Esta versión no lo
+          tiene.)
+        </li>
+        <li>
+          <strong>No medimos lo que escribes.</strong> No hay analítica, píxeles ni programas de
+          terceros que capturen tus datos. Las letras tipográficas vienen dentro de la aplicación,
+          así que ni siquiera eso se pide a otro sitio. (Puedes confirmarlo en la pestaña de red de
+          tu navegador.)
+        </li>
+        <li>
+          <strong>La advertencia honesta (porque vas a preguntar):</strong> como en cualquier sitio
+          web, el proveedor de alojamiento y la red ven los datos normales de una visita: tu
+          dirección IP y qué página pediste. Lo que nunca ven es lo que <em>escribes</em> o{' '}
+          <em>creas</em>. Los datos del formulario y los documentos nunca salen de tu dispositivo.
+        </li>
+      </ul>
+
+      <h2>Se hace cumplir, no solo se promete</h2>
+      <p>La privacidad es una prueba que el código debe pasar, no un documento de políticas:</p>
+      <ul>
+        <li>
+          Una <strong>revisión contra el guardado</strong> detiene la publicación si algún archivo
+          de la aplicación menciona {SCANNED_APIS}. Así, "sin llamadas a la red, nada guardado" no
+          puede dejar de ser cierto sin que se note.
+        </li>
+        <li>
+          Unas <strong>pruebas de mínimo</strong> mantienen los datos delicados (nombre, fecha de
+          nacimiento, número A, estatus, miedo de regresar) fuera de la Tarjeta de Bolsillo. La
+          tarjeta que llevas no puede revelar lo que no contiene.
+        </li>
+        <li>
+          Unas <strong>pruebas de separación</strong> comprueban que los documentos no se mezclan:
+          los datos de tu poder legal nunca pasan al archivo del Plan de Bolsillo, ni al revés.
+        </li>
+        <li>
+          Un detalle que un abogado va a apreciar: el miedo de regresar se registra como una{' '}
+          <strong>casilla de sí o no, nunca como texto libre.</strong> No dejamos que nadie escriba
+          un relato apurado de persecución en un papel impreso que después pueda usarse para poner
+          en duda su solicitud de asilo. La página de la carpeta lo anota como una marca y un
+          recordatorio (nunca firmes un papel que diga que no tienes miedo) y deja el relato para
+          los oídos de un abogado, no para el papel.
+        </li>
+      </ul>
+
+      <h2>Código abierto</h2>
+      <p>
+        El código es público:{' '}
+        <a
+          href="https://github.com/tcbmem-png/red-binder"
+          target="_blank"
+          rel="noreferrer"
+          className="font-bold"
+        >
+          github.com/tcbmem-png/red-binder
+        </a>
+        . No tienes que creernos lo de la privacidad: léelo. O usa tu propia copia.
+      </p>
+      <ul>
+        <li>
+          El código tiene licencia MIT; las plantillas de los documentos están bajo{' '}
+          <strong>Creative Commons (CC BY 4.0)</strong>: puedes copiarlas, adaptarlas y usarlas en
+          tu comunidad, siempre que des crédito a la fuente. Cópialo, revísalo, monta tu propia
+          versión, adáptalo a tu estado. (CC BY 4.0 incluye una cláusula de no respaldo: quien
+          adapta estos formularios conserva el crédito, pero la licencia aclara que el autor
+          original no aprobó la versión modificada.)
+        </li>
+        <li>
+          Sin anuncios, sin ventas, sin datos que vender, porque no hay datos. Es gratis porque la
+          gente que lo necesita no debe ser una fuente de ingresos. Hecho para ser tuyo, no
+          alquilado.
+        </li>
+      </ul>
+
+      <h2>Qué es y qué no es</h2>
+      <p>
+        Es un generador de documentos y un plan, no representación legal. Los documentos son
+        borradores que deben firmarse como corresponde: un poder legal no tiene efecto hasta que se
+        firma y se notariza según la ley de tu estado. Usar la herramienta no crea una relación de
+        abogado y cliente. Para consejo sobre una situación específica, habla con un abogado con
+        licencia.
+      </p>
+      <p>
+        El código es MIT y las plantillas son CC BY 4.0: libres para adaptar y publicar dando
+        crédito. Todo se entrega <strong>tal como está, sin garantía</strong>, y las adaptaciones de
+        otros son suyas: conservar el crédito no significa que hayamos revisado o respaldado una
+        versión modificada.
+      </p>
+
+      <hr className="rb-rule" />
+      <p className="rb-fineprint">
+        Una iniciativa de TCB Law. Creado por Taylor C. Berger, abogado (MS/TN).
       </p>
     </article>
   );

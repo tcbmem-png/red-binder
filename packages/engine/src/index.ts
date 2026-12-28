@@ -1,7 +1,7 @@
 // @red-binder/engine — public entry. Implements the FROZEN contract in ./types.ts.
 //
-// Pure (payload, template) -> PDF bytes. No window/fs/network here (the only browser-coupled
-// helper, downloadResults, lives in ./browser). Per docs/ARCHITECTURE.md §3.
+// Pure (payload, template) -> PDF bytes. No window/fs/network here (the browser-coupled
+// helpers live in ./browser). Per docs/ARCHITECTURE.md §3.
 import fontkit from '@pdf-lib/fontkit';
 import { PDFDocument, type PDFImage } from 'pdf-lib';
 import { fontBoldBytes, fontRegularBytes } from './assets/fonts';

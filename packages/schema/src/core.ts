@@ -7,13 +7,34 @@ import { z } from 'zod';
 
 export type DocKind = 'rbp' | 'poa' | 'detention' | 'g28';
 
+// ---------------------------------------------------------------- validation messages
+
+/** Zod messages here are KEYS, not sentences: the app shows them in the reader's language. */
+export const CORE_ERROR_KEYS = [
+  'given_names',
+  'apellido_paterno',
+  'dob',
+  'address',
+  'county',
+  'phone',
+  'email',
+  'agent_first',
+  'agent_last',
+  'agent_relationship',
+  'contact_name',
+  'contact_relationship',
+  'contact_phone',
+] as const;
+export type CoreErrorKey = (typeof CORE_ERROR_KEYS)[number];
+const err = (key: CoreErrorKey): string => key;
+
 // ---------------------------------------------------------------- the identity (dual-surname)
 
 export const personNameSchema = z.object({
   /** First (and middle) given name(s) → {{principal_first}}. */
-  given_names: z.string().trim().min(1, 'Enter your first name.'),
+  given_names: z.string().trim().min(1, err('given_names')),
   /** Father's surname (apellido paterno) → part of {{principal_last}}, and {{apellido_paterno}}. */
-  apellido_paterno: z.string().trim().min(1, 'Enter your first surname (apellido paterno).'),
+  apellido_paterno: z.string().trim().min(1, err('apellido_paterno')),
   /** Mother's surname (apellido materno), if you use one → {{apellido_materno}}. Optional. */
   apellido_materno: z.string().trim().default(''),
 });
@@ -36,7 +57,7 @@ export const legalNameFull = (n: PersonName): string =>
 
 // ---------------------------------------------------------------- shared field groups
 
-const DOB = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use the date format YYYY-MM-DD.');
+const DOB = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, err('dob'));
 
 /** Identity — needed by EVERY document (POA principal, RBP, Pocket Plan findability). */
 export const identitySchema = personNameSchema.extend({
@@ -46,21 +67,16 @@ export const identitySchema = personNameSchema.extend({
 /** Contact — where the principal lives and how to reach them. POA + RBP only (the Pocket Plan
  *  carries no home address by design). */
 export const contactSchema = z.object({
-  address: z.string().trim().min(1, 'Enter your address.'),
-  county: z.string().trim().min(1, 'Enter your county.'),
-  phone: z.string().trim().min(1, 'Enter a phone number.'),
-  email: z
-    .string()
-    .trim()
-    .email('Enter a valid email, or leave it blank.')
-    .or(z.literal(''))
-    .default(''),
+  address: z.string().trim().min(1, err('address')),
+  county: z.string().trim().min(1, err('county')),
+  phone: z.string().trim().min(1, err('phone')),
+  email: z.string().trim().email(err('email')).or(z.literal('')).default(''),
 });
 
 export const agentSchema = z.object({
-  first_name: z.string().trim().min(1, 'Enter their first name.'),
-  last_name: z.string().trim().min(1, 'Enter their last name.'),
-  relationship: z.string().trim().min(1, 'How are they related to you?'),
+  first_name: z.string().trim().min(1, err('agent_first')),
+  last_name: z.string().trim().min(1, err('agent_last')),
+  relationship: z.string().trim().min(1, err('agent_relationship')),
   address: z.string().trim().default(''),
   phone: z.string().trim().default(''),
 });
@@ -75,9 +91,9 @@ export const agentChainSchema = z.object({
 });
 
 export const emergencyContactSchema = z.object({
-  name: z.string().trim().min(1),
-  relationship: z.string().trim().min(1),
-  phone: z.string().trim().min(1),
+  name: z.string().trim().min(1, err('contact_name')),
+  relationship: z.string().trim().min(1, err('contact_relationship')),
+  phone: z.string().trim().min(1, err('contact_phone')),
 });
 /** Emergency contacts — the RBP call-list and the Pocket Plan card's who-to-call. RBP + detention. */
 export const emergencyContactsSchema = z.object({

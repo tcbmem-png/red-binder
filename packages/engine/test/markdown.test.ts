@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseInline, prepareSource } from '../src/markdown';
+import { parseBlocks, parseInline, prepareSource } from '../src/markdown';
 import { makeResolver } from '../src/resolve';
 import { sanitizeValue } from '../src/sanitize';
 
@@ -92,5 +92,13 @@ describe('makeResolver', () => {
     expect(r.has('missing')).toBe(false);
     expect(r.has('off')).toBe(true); // a boolean is present even when false
     expect(r.has('photo')).toBe(true);
+  });
+});
+
+describe('numbered lists with a Spanish line under each item', () => {
+  it('keeps counting instead of restarting at 1', () => {
+    const blocks = parseBlocks('1. one\n   *uno*\n2. two\n   *dos*\n3. three');
+    const starts = blocks.flatMap((b) => (b.b === 'list' ? [b.start] : []));
+    expect(starts).toEqual([1, 2, 3]);
   });
 });
