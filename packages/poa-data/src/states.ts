@@ -849,13 +849,24 @@ export function getJurisdiction(code: string): Jurisdiction | undefined {
 //      ES strings are DRAFT, pending the phase-8 native review. ----
 
 /**
- * States where the site makes a power of attorney today. Only Mississippi and Tennessee have a form
- * checked against their own statute. Several other states need notices or an Agent's signature that
- * the universal form lacks (PA, NY, DE, NH, CA at least). To open a state, check it against its
- * statute, then add its code here.
+ * States where the site does NOT make a power of attorney, and why. Mississippi and Tennessee have
+ * forms checked against their own statutes. Everywhere else gets the universal form, which has not
+ * been checked state by state: Taylor's choice, 2026-12-28, was to offer it except where a problem
+ * is known. To open a state, fix its problem and remove it here. If you learn of a new one, add it.
+ * (Reasons were read from published copies of the statutes. Confirm before relying on them.)
  */
-const POA_OFFERED = new Set(['MS', 'TN']);
-export const isPoaOffered = (code: string): boolean => POA_OFFERED.has(code);
+export const POA_HELD: Record<string, string> = {
+  CA: 'Prob. Code § 4128: printed forms must carry bold warnings.',
+  DE: '12 Del. C. ch. 49A: signed notice at the front.',
+  FL: 'Fla. Stat. §§ 709.2108, 709.2201: a springing power has no effect, and "do anything I could do" grants nothing.',
+  IN: 'Ind. Code 30-5: sources conflict on how it must be signed.',
+  ME: '18-C M.R.S. § 5-905: not valid without set notices to the principal and the agent.',
+  NH: 'RSA 564-E:105: signed disclosure statement.',
+  NY: 'Gen. Oblig. Law § 5-1501B: set notices, and the agent must sign before a notary.',
+  PA: '20 Pa.C.S. § 5601: signed notice, and the agent must sign an acknowledgment.',
+};
+export const isPoaOffered = (code: string): boolean =>
+  isJurisdictionCode(code) && !(code in POA_HELD);
 
 export interface PathLegendEntry {
   path: DocumentPath;
@@ -872,19 +883,23 @@ export const DOCUMENT_PATH_LEGEND: PathLegendEntry[] = [
     path: 'UNIVERSAL',
     color: '#3F6B53',
     bg: '#E6EFE9',
-    labelEn: 'Ready to use',
-    labelEs: 'Listo para usar',
-    descriptionEn: 'Your state works with our standard form.',
-    descriptionEs: 'Tu estado funciona con nuestro formulario estándar.',
+    labelEn: 'Standard form',
+    labelEs: 'Formulario estándar',
+    descriptionEn:
+      "You get our standard form. We haven't checked it against your state's law line by line.",
+    descriptionEs:
+      'Recibes nuestro formulario estándar. No lo hemos revisado línea por línea conforme a la ley de tu estado.',
   },
   {
     path: 'UNIVERSAL_PLUS_ADDENDUM',
     color: '#BE8A3E',
     bg: '#F5ECDB',
-    labelEn: 'One extra page',
-    labelEs: 'Una página extra',
-    descriptionEn: 'Your state needs a short add-on page we include.',
-    descriptionEs: 'Tu estado necesita una página adicional que incluimos.',
+    labelEn: 'Standard form and a notice',
+    labelEs: 'Formulario estándar y un aviso',
+    descriptionEn:
+      "Your state has its own law, so we add a page about that. We haven't checked the form against it line by line.",
+    descriptionEs:
+      'Tu estado tiene su propia ley, así que agregamos una página sobre eso. No hemos revisado el formulario línea por línea conforme a ella.',
   },
   {
     path: 'STATE_FORM',

@@ -59,9 +59,10 @@ describe('states.ts', () => {
     }
   });
 
-  it('offers a power of attorney only where the form was checked against the statute', () => {
-    const offered = JURISDICTIONS.filter((j) => isPoaOffered(j.code)).map((j) => j.code);
-    expect(offered.sort()).toEqual(['MS', 'TN']);
+  it('holds the power of attorney back in the known problem states, and only there', () => {
+    const held = JURISDICTIONS.filter((j) => !isPoaOffered(j.code)).map((j) => j.code);
+    expect(held.sort()).toEqual(['CA', 'DE', 'FL', 'IN', 'ME', 'NH', 'NY', 'PA']);
+    expect(isPoaOffered('ZZ')).toBe(false);
   });
 
   it('isJurisdictionCode recognizes valid and rejects invalid codes', () => {
