@@ -38,7 +38,7 @@ red-binder/
     schema/      Zod schemas: core.ts (entered once) + poa.ts / detention.ts / rbp.ts.
     poa-data/    states.ts (51 jurisdictions) + the 50-state portability matrix.
   apps/
-    builder/     The app: unified conditional intake -> selected PDFs. Deploys to Vercel.
+    builder/     The app: unified conditional intake -> selected PDFs. Deploys to Cloudflare.
   docs/          Architecture (binding), decisions, principles, research, specs, branding.
 ```
 
@@ -66,12 +66,11 @@ This is a pnpm + Turborepo monorepo. There are **no secrets and no `.env`** — 
 
 ## Deploy
 
-One Vercel project, this repo, **Root Directory `apps/builder`**. Vercel builds the shared
-`packages/*` as workspace dependencies (no publish step) and auto-deploys `main`.
+Live at https://redbinderproject.org, on Cloudflare. The `red-binder` Worker serves static files only
+(`apps/builder/wrangler.jsonc`), with no server code. Every merge to `main` builds and deploys.
 
-Ready to move to Cloudflare: `apps/builder/wrangler.jsonc` serves the same static files, with no
-server code. In a Workers build, keep the root directory at `/`, set the build command to `pnpm build`,
-and the deploy command to `npx wrangler deploy -c apps/builder/wrangler.jsonc`.
+Build settings in Cloudflare: root directory `/`, build command `pnpm build`, deploy command
+`npx wrangler deploy -c apps/builder/wrangler.jsonc`.
 
 ## License
 

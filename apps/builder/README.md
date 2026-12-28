@@ -21,8 +21,7 @@ pnpm --filter builder build
 
 ## Deploy
 
-This folder is the **Root Directory** of the single Vercel project. Vercel resolves the
-workspace `packages/*` as dependencies and auto-deploys `main`.
+Cloudflare builds and deploys `main`. See Deploy in the root `README.md`.
 
 ## Status
 
