@@ -4,6 +4,7 @@ import { downloadFiles, releaseFiles, type SavedFile } from '@red-binder/engine/
 import type { DocKind } from '@red-binder/schema';
 import { CoreIntake } from './components/CoreIntake';
 import { DetentionSection, type DetentionSelections } from './components/DetentionSection';
+import { BinderPicture } from './components/BinderPicture';
 import { DocumentPicker } from './components/DocumentPicker';
 import { POASection, type PoaSelections } from './components/POASection';
 import { RBPSection, type RbpSelections } from './components/RBPSection';
@@ -160,6 +161,16 @@ export function App({ locale, onToggleLocale }: { locale: Locale; onToggleLocale
       <SiteHeader locale={locale} onToggleLocale={onToggleLocale} />
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
+        {step === 'picker' && (
+          <div className="mb-8 grid items-center gap-2 sm:grid-cols-[1fr_300px] sm:gap-8">
+            <h1 className="text-[2.6rem] font-bold leading-[1.08] tracking-tight sm:text-[3.25rem]">
+              {t.tagline}
+            </h1>
+            <div className="mx-auto w-full max-w-[250px] sm:max-w-none">
+              <BinderPicture />
+            </div>
+          </div>
+        )}
         <p className="mb-8 text-sm text-muted-foreground">
           <span className="font-bold text-foreground">{t.privacyShort}</span> {t.privacyWarm}
         </p>
